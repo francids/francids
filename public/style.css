@@ -196,3 +196,57 @@ a:hover {
     margin-left: 0.75rem;
   }
 }
+
+.cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  *,
+  *::before,
+  *::after {
+    cursor: none;
+  }
+
+  .cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border-top: none;
+    margin: 0;
+    background-color: #ffffff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition:
+      width 0.2s ease,
+      height 0.2s ease,
+      opacity 0.2s ease;
+    will-change: transform, width, height;
+  }
+
+  .cursor.is-visible {
+    opacity: 1;
+  }
+
+  .cursor.is-hovering {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cursor.is-pressed {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    transition: none;
+  }
+}

@@ -61,5 +61,55 @@
         </li>
       </ul>
     </main>
+    <div class="cursor" aria-hidden="true"></div>
+    <script>
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        const cursor = document.querySelector(".cursor");
+        let mouseX = 0;
+        let mouseY = 0;
+        let cursorX = 0;
+        let cursorY = 0;
+        let isVisible = false;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        const updatePosition = () => {
+          if (reducedMotion) {
+            cursorX = mouseX;
+            cursorY = mouseY;
+          } else {
+            cursorX += (mouseX - cursorX) * 0.25;
+            cursorY += (mouseY - cursorY) * 0.25;
+          }
+          cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
+          requestAnimationFrame(updatePosition);
+        };
+
+        document.addEventListener("mousemove", (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          if (!isVisible) {
+            cursorX = mouseX;
+            cursorY = mouseY;
+            isVisible = true;
+            cursor.classList.add("is-visible");
+          }
+        });
+
+        document.addEventListener("mouseleave", () => {
+          isVisible = false;
+          cursor.classList.remove("is-visible");
+        });
+
+        document.addEventListener("mousedown", () => cursor.classList.add("is-pressed"));
+        document.addEventListener("mouseup", () => cursor.classList.remove("is-pressed"));
+
+        document.querySelectorAll("a").forEach((el) => {
+          el.addEventListener("mouseenter", () => cursor.classList.add("is-hovering"));
+          el.addEventListener("mouseleave", () => cursor.classList.remove("is-hovering"));
+        });
+
+        requestAnimationFrame(updatePosition);
+      }
+    </script>
   </body>
 </html>
